@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فريمات جهازك على الألعاب</title>
+<meta name="claude:search" content="أداة عربية تعرض الفريمات المتوقعة لأشهر الألعاب على جهاز RX 580 مع Ryzen 5 5500 و16 قيقا رام بدقة 1080p. فيها بحث، ولو اللعبة مو موجودة يسأل Claude ويعطيك تقدير. مثل FPS calculator أو Can I run it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1b1b1a;--mu:#6b6b66;--bd:#e3e3dd;--ac:#d9480f;--g:#2b8a3e;--y:#b7791f;--r:#c92a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1f1f1d;--tx:#f0f0ec;--mu:#a3a39c;--bd:#33332f;--ac:#ff8a4c;--g:#51cf66;--y:#fcc419;--r:#ff6b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1f1f1d;--tx:#f0f0ec;--mu:#a3a39c;--bd:#33332f;--ac:#ff8a4c;--g:#51cf66;--y:#fcc419;--r:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--mu)}
+.note{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mu);margin-bottom:14px}
+input{width:100%;padding:12px 14px;font-size:16px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-family:inherit}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mu);margin:10px 2px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.card.star{border-color:var(--ac);border-width:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nm{font-weight:700;font-size:16px;direction:ltr;text-align:right}
+.gn{font-size:12px;color:var(--mu)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.c.on{border:2px solid var(--ac)}
+.sel{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.sel button{width:auto;flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:8px 6px;font-size:13px;font-weight:600}
+.sel button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.lb{font-size:12px;color:var(--mu);margin:6px 2px 4px}
+select{width:100%;padding:10px 12px;font-size:16px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-family:inherit}
+.cw{display:flex;gap:6px;margin-top:6px}.cw[hidden]{display:none}
+.cw button{width:auto;white-space:nowrap;padding:8px 12px;font-size:13px}
+.c{border-radius:10px;border:1px solid var(--bd);text-align:center;padding:6px 2px}
+.c b{display:block;font-size:20px;line-height:1.2}
+.c span{font-size:11px;color:var(--mu)}
+.g b{color:var(--g)}.y b{color:var(--y)}.r b{color:var(--r)}
+.nt{font-size:12.5px;color:var(--mu);margin-top:8px}
+button{font-family:inherit;font-size:15px;padding:11px 16px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-weight:700;width:100%;cursor:pointer}
+button:disabled{opacity:.6}
+.empty{text-align:center;padding:14px 4px}
+.tag{font-size:11px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+footer{font-size:12px;color:var(--mu);margin:18px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎮 فريمات جهازك على الألعاب</h1>
+<div class="specs">
+<div class="card" id="sp" style="width:100%;margin:0">
+<div class="lb">كرت الشاشة</div><select id="sg"></select>
+<div class="cw" id="cgw" hidden><input id="cgi" placeholder="اسم كرتك مثل RTX 4060 Ti"><button id="cgb">قدّر بـ Claude</button></div>
+<div class="lb">المعالج</div><select id="sc"></select>
+<div class="cw" id="ccw" hidden><input id="cci" placeholder="اسم معالجك مثل Ryzen 7 7700"><button id="ccb">قدّر بـ Claude</button></div>
+<div class="lb">الرام</div><select id="sr"></select>
+<div class="nt" id="diag"></div>
+</div>
+</div>
+<div class="note">اختر مواصفاتك والدقة والجودة. الأرقام الأساسية مقاسة تقريبا على RX 580 8GB وتتعدل حسب كرتك ومعالجك ورامك، فهي تقدير مو قياس فعلي. تفعيل FSR في الألعاب اللي تدعمه يرفع الفريمات 20 إلى 40%.</div>
+<div class="lb">الدقة</div><div class="sel" id="selr"></div>
+<div class="lb">الجودة (الإعدادات)</div><div class="sel" id="selq"></div>
+<div class="lb">توليد الفريمات (Frame Generation)</div><div class="sel" id="selfg"></div>
+<div class="nt" id="fgi" style="margin:0 2px 10px"></div>
+<input id="q" type="search" placeholder="ابحث عن لعبة… (مثال: سونس اوف ذا فورست، Elden Ring)" autocomplete="off">
+<div class="legend">
+<span><i class="dot" style="background:var(--g)"></i>سلس 60+</span>
+<span><i class="dot" style="background:var(--y)"></i>لعب مقبول 40 إلى 59</span>
+<span><i class="dot" style="background:var(--r)"></i>ثقيل تحت 40</span>
+</div>
+<div id="out"></div>
+<footer>الأرقام متوسط تقريبي من تجارب وقياسات عامة، وتختلف حسب نسخة اللعبة والدرايفر والمشهد.</footer>
+</main>
+<script>
+const G=[
+["Sons of the Forest","سونس اوف ذا فورست sons forest","بقاء ورعب",50,38,28,"من أثقل الألعاب هنا. جرّب FSR على Quality وخلّ الظلال والغطاء النباتي متوسط. الكهوف أخف من الغابة.",1],
+["The Forest","ذا فورست","بقاء ورعب",95,75,58,"شغالة ممتاز على جهازك."],
+["Fortnite","فورتنايت","باتل رويال",120,80,55,"وضع Performance يعطيك أعلى فريمات."],
+["Valorant","فالورانت","تنافسية",280,220,170,"خفيفة جدا."],
+["CS2","كونتر سترايك سي اس 2 counter strike","تنافسية",130,100,75,"المعالج يساعد، والكرت هو الحد."],
+["Apex Legends","ابيكس","باتل رويال",100,75,58,"خفض الظلال والتفاصيل ليثبت الفريم."],
+["Warzone","وارزون call of duty كود","باتل رويال",75,60,45,"ثقيلة، استخدم FSR وخفض جودة التكسترز."],
+["GTA V","جتا 5 قراند","عالم مفتوح",120,85,62,"ممتازة، والمتوسط والعالي سلس."],
+["Cyberpunk 2077","سايبربانك","عالم مفتوح",60,48,36,"بدون Ray Tracing، وFSR 2.1 يفرق كثير."],
+["Red Dead Redemption 2","ريد ديد 2 rdr2","عالم مفتوح",58,46,33,"استخدم إعدادات متوسطة مع FSR."],
+["Elden Ring","الدن رينق","اكشن RPG",58,55,50,"مقفلة على 60 فريم، وأحيانا تقطع بالـ shader."],
+["Minecraft","ماين كرافت ماينكرافت","ساندبوكس",250,200,150,"نسخة Java مع Sodium، ما فيها مشكلة."],
+["Rocket League","روكيت ليق","رياضة",220,180,144,"خفيفة جدا."],
+["League of Legends","ليق اوف ليجند lol","MOBA",300,240,200,"خفيفة جدا."],
+["Dota 2","دوتا","MOBA",160,130,100,"سلسة."],
+["Overwatch 2","اوفرواتش","تنافسية",140,110,85,"ممتازة بمتوسط."],
+["Rainbow Six Siege","ريينبو سيكس سيج r6","تنافسية",150,120,95,"سلسة بأغلب الإعدادات."],
+["PUBG","ببجي","باتل رويال",105,85,65,"خفف الأشجار والتأثيرات."],
+["Rust","رست","بقاء",70,55,42,"المعالج مهم فيها وجهازك يمشيها."],
+["God of War","قود اوف وور","اكشن",62,52,43,"تجربة ممتازة بمتوسط."],
+["Forza Horizon 5","فورزا هورايزن 5","سباقات",75,62,50,"ممتازة، لا ترفع إلى Extreme."],
+["Resident Evil 4 Remake","ريزدنت ايفل 4 ريميك","رعب",62,52,42,"خفف Ray Tracing وخلّ التكسترز 4GB أو أقل."],
+["The Witcher 3","ذا ويتشر 3 ويتشر","RPG",95,70,52,"نسخة DX11 أخف من Next-Gen."],
+["Baldur's Gate 3","بالدرز قيت 3 bg3","RPG",52,44,36,"المدن أثقل من باقي الخريطة."],
+["Hogwarts Legacy","هوقورتس ليقسي هاري بوتر","عالم مفتوح",42,36,28,"ثقيلة، استخدم FSR وإعدادات منخفضة."],
+["Helldivers 2","هيل دايفرز","تعاونية",50,40,30,"تتأثر بعدد الأعداء، فاستخدم FSR."],
+["Palworld","بالورلد","بقاء",58,45,34,"معقولة مع FSR."],
+["Marvel Rivals","مارفل ريفالز","تنافسية",65,52,40,"خفف التأثيرات وفعّل FSR."],
+["EA FC 25","فيفا اي ايه اف سي fifa","رياضة",100,85,70,"سلسة."]
+];
+const $=s=>document.querySelector(s);
+let res="1080p",qual=2,fg=1;const FGE={1:1,2:1.7,3:2.4};const RF={"720p":1.4,"1080p":1,"1440p":.65,"4K":.35};
+const GPU=[["Intel UHD / Vega 8 (مدمج)",.2],["GTX 1050 Ti",.55],["GTX 1650",.7],["RX 570",.88],["GTX 1060 6GB",.95],["RX 580 4GB",.93],["RX 580 8GB",1],["RTX 3050",1.35],["GTX 1660 Super",1.5],["RX 5600 XT",1.55],["RTX 2060",1.65],["RX 6600",1.9],["RTX 3060",1.9],["RTX 4060",2.2],["RX 7600",2.2],["RX 6600 XT",2.2],["RTX 3060 Ti",2.5],["RTX 5060",2.8],["RX 6700 XT",2.9],["RTX 3070",3],["RTX 4070",3.4],["RTX 4070 Super",4],["RTX 5070",4.2],["RX 7800 XT",4.2],["RTX 4080",6],["RTX 4090",9]];
+const CPU=[["Core i5-7400",.6],["Ryzen 5 1600",.65],["Core i3-9100F",.7],["Core i5-8400",.75],["Ryzen 5 2600",.75],["Core i3-10100",.8],["Core i5-9400F",.85],["Core i7-8700K",.85],["Core i5-10400F",.9],["Ryzen 5 3600",.95],["Core i7-9700K",.95],["Core i7-10700",1],["Core i5-11400F",1],["Core i3-12100F",1],["Ryzen 5 5500",1],["Ryzen 5 5600",1.1],["Core i5-12400F",1.15],["Ryzen 5 5600X",1.15],["Ryzen 7 5700X",1.2],["Core i5-12600K",1.3],["Core i5-13400F",1.3],["Core i5-14400F",1.35],["Core i7-12700",1.4],["Ryzen 5 7600",1.5],["Core i5-13600K",1.55],["Ryzen 7 5800X3D",1.6],["Core i5-14600K",1.6],["Core Ultra 5 245K",1.6],["Core i9-12900K",1.65],["Core i7-13700K",1.7],["Core i7-14700K",1.8],["Core Ultra 7 265K",1.8],["Core i9-13900K",1.9],["Ryzen 7 7800X3D",2],["Core i9-14900K",2],["Ryzen 7 9800X3D",2.2]];
+let sp={g:"RX 580 8GB",c:"Ryzen 5 5500",r:16,cg:0,cgn:"",cc:0,ccn:""};
+try{const s=JSON.parse(localStorage.getItem("sp")||"null");if(s&&s.g&&s.c&&s.r)sp=s}catch(e){}
+function save(){try{localStorage.setItem("sp",JSON.stringify(sp))}catch(e){}}
+function gf(){if(sp.g==="__c")return sp.cg||1;const x=GPU.find(a=>a[0]===sp.g);return x?x[1]:1}
+function cf(){if(sp.c==="__c")return sp.cc||1;const x=CPU.find(a=>a[0]===sp.c);return x?x[1]:1}
+function scale(){const e=Math.min(gf(),cf()*2.4);const rm=sp.r<=4?.6:sp.r<=8?.85:1;return e*rm}
+const norm=s=>s.toLowerCase().replace(/[\s'’\-:]/g,"").replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const cls=n=>n>=60?"g":n>=40?"y":"r";
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function card(name,genre,l,m,h,note,star,ai){
+const d=el("div","card"+(star?" star":""));
+const t=el("div","top");
+const n=el("div","nm",name);
+if(star)n.appendChild(el("span","tag","طلبك"));
+if(ai)n.appendChild(el("span","tag","تقدير Claude"));
+t.append(n,el("div","gn",genre||""));d.appendChild(t);
+const r=el("div","row");
+const rf=RF[res]*scale();
+let q=0;
+[["منخفض",l],["متوسط",m],["عالي",h],["ألترا",h*.8]].forEach(([k,v],i)=>{v=Math.max(1,Math.round(v*rf));const s=fg>1?Math.round(v*FGE[fg]):v;const c=el("div","c "+cls(s)+(i===qual?" on":""));c.append(el("b",null,String(s)),el("span",null,fg>1?k+" · حقيقي "+v:k));r.appendChild(c);if(i===qual)q=v});
+d.appendChild(r);
+if(fg>1&&q<40)d.appendChild(el("div","nt","⚠️ الفريمات الحقيقية "+q+" فقط. توليد الفريمات يكبّر الرقم لكنه ما يقلل التأخير، فالتحكم بيحس ثقيل. الأفضل تكون الفريمات الحقيقية فوق 40 إلى 60."));
+if(note)d.appendChild(el("div","nt",note));
+return d}
+function render(){
+const v=norm($("#q").value.trim()),o=$("#out");o.textContent="";
+const list=G.filter(g=>!v||norm(g[0]+g[1]).includes(v));
+list.forEach(g=>o.appendChild(card(g[0],g[2],g[3],g[4],g[5],g[6],g[7])));
+if(v&&!list.length){
+const e=el("div","card empty");
+e.appendChild(el("p",null,"اللعبة مو بالقائمة. تبي Claude يقدّر لك فريماتها على جهازك؟"));
+const b=el("button",null,"ابحث عن «"+$("#q").value.trim()+"»");
+b.onclick=()=>ask(b,$("#q").value.trim());
+e.appendChild(b);o.appendChild(e)}}
+async function ask(btn,game){
+btn.disabled=true;btn.textContent="جاري البحث…";
+try{
+const sample=await claude.use("sample");
+if(!sample){btn.textContent="البحث غير متاح هنا";return}
+const p="جهاز: RX 580 8GB، Ryzen 5 5500، رام 16GB DDR4 3200، SSD. دقة 1080p. اللعبة: "+game+
+"\nقدّر متوسط الفريمات على الإعدادات منخفض ومتوسط وعالي بناء على معرفتك بالقياسات والمتطلبات. إذا اللعبة غير معروفة أو غير موجودة قل ذلك في note وخلّ الأرقام 0. أجب بـ JSON فقط بدون أي نص آخر: {\"name\":\"اسم اللعبة الرسمي\",\"genre\":\"النوع بالعربي\",\"low\":رقم,\"med\":رقم,\"high\":رقم,\"note\":\"جملة قصيرة بالعربي فيها نصيحة أو تنبيه\"}";
+const r=await sample.json(p);
+const o=$("#out");o.textContent="";
+if(!r||!r.low){o.appendChild(card(game,"",0,0,0,(r&&r.note)||"ما لقيت معلومات كافية عن هذه اللعبة.",0,1));return}
+const c=card(String(r.name||game),String(r.genre||""),+r.low,+r.med,+r.high,String(r.note||""),0,1);
+o.appendChild(c)
+}catch(e){btn.disabled=false;btn.textContent=e&&e.code==="rate_limited"?"كثرت الطلبات، جرّب بعد شوي":"صار خطأ، حاول مرة ثانية"}}
+function upd(){
+const g=gf(),c=cf();
+let t="كرتك ≈ "+g.toFixed(2)+"× من RX 580، ومعالجك ≈ "+c.toFixed(2)+"× من Ryzen 5 5500.";
+if(g>c*2.4)t+=" المعالج يحد الكرت في بعض الألعاب.";else if(c>=1.3&&g<1.2)t+=" الكرت هو الحد، والمعالج قوي عليه.";
+if(sp.r<=8)t+=" الرام قليلة وتأثر في الألعاب الثقيلة.";
+$("#diag").textContent=t;fgn();render()}
+async function est(kind,btn){
+const name=$(kind==="g"?"#cgi":"#cci").value.trim();if(!name)return;
+const old=btn.textContent;btn.disabled=true;btn.textContent="جاري التقدير…";
+try{const sm=await claude.use("sample");if(!sm){btn.disabled=false;btn.textContent="غير متاح هنا";return}
+const p=kind==="g"?"قدّر الأداء النسبي في الألعاب بدقة 1080p لكرت الشاشة «"+name+"» مقارنة بـ RX 580 8GB التي تساوي 1.0. أجب JSON فقط: {\"factor\":رقم}":"قدّر أداء المعالج «"+name+"» في الألعاب مقارنة بـ Ryzen 5 5500 الذي يساوي 1.0. أجب JSON فقط: {\"factor\":رقم}";
+const r=await sm.json(p);const f=+r.factor;if(!(f>0.05&&f<20))throw 0;
+if(kind==="g"){sp.cg=f;sp.cgn=name}else{sp.cc=f;sp.ccn=name}
+save();btn.disabled=false;btn.textContent=old;upd()
+}catch(e){btn.disabled=false;btn.textContent="ما قدرت، جرّب مرة ثانية"}}
+function fill(id,list,cur,extra){
+const s=$(id);s.textContent="";
+list.forEach(v=>{const o=el("option",null,v[1]);o.value=v[0];s.appendChild(o)});
+s.value=cur}
+function initSp(){
+fill("#sg",GPU.map(a=>[a[0],a[0]]).concat([["__c","غير ذلك (اكتب اسمه)"]]),sp.g);
+fill("#sc",CPU.map(a=>[a[0],a[0]]).concat([["__c","غير ذلك (اكتب اسمه)"]]),sp.c);
+fill("#sr",[4,8,16,32,64].map(n=>[String(n),n+" GB"]),String(sp.r));
+const show=()=>{$("#cgw").hidden=sp.g!=="__c";$("#ccw").hidden=sp.c!=="__c"};
+if(sp.cgn)$("#cgi").value=sp.cgn;if(sp.ccn)$("#cci").value=sp.ccn;
+$("#sg").onchange=e=>{sp.g=e.target.value;save();show();upd()};
+$("#sc").onchange=e=>{sp.c=e.target.value;save();show();upd()};
+$("#sr").onchange=e=>{sp.r=+e.target.value;save();upd()};
+$("#cgb").onclick=e=>est("g",e.target);$("#ccb").onclick=e=>est("c",e.target);
+show()}
+function fgInfo(){const g=sp.g;
+if(/^RTX (40|50)/.test(g))return "كرتك تدعم DLSS Frame Generation الرسمي، وFSR 3 كمان في الألعاب المدعومة.";
+if(/^RTX (20|30)/.test(g))return "كرتك ما تدعم DLSS FG، لكن FSR 3 يشتغل في الألعاب المدعومة، وLossless Scaling يشتغل على أي لعبة.";
+if(/^RX [567]\d/.test(g)&&!/^RX 5[78]0/.test(g))return "كرتك تدعم FSR 3 وAFMF 2 من درايفر AMD (يشتغل على أغلب الألعاب).";
+if(g==="__c")return "تأكد إن كرتك تدعم FSR 3 أو AFMF 2 أو DLSS FG. وLossless Scaling يشتغل على أي كرت.";
+return "كرتك قديمة: FSR 3 غير رسمي وقد ما يشتغل في كل الألعاب. الحل الأضمن Lossless Scaling (برنامج مدفوع بسيط على Steam) ويشتغل على أي لعبة."}
+function fgn(){$("#fgi").textContent=(fg>1?"تقدير ×"+fg+": حوالي "+FGE[fg]+" ضعف الفريمات الحقيقية. ":"")+fgInfo()}
+function sels(){
+const R=$("#selr"),Q=$("#selq");R.textContent="";Q.textContent="";
+Object.keys(RF).forEach(k=>{const b=el("button",k===res?"on":"",k==="1080p"?"1080p Full HD":k);b.onclick=()=>{res=k;sels();render()};R.appendChild(b)});
+["منخفض","متوسط","عالي","ألترا"].forEach((k,i)=>{const b=el("button",i===qual?"on":"",k);b.onclick=()=>{qual=i;sels();render()};Q.appendChild(b)});
+const F=$("#selfg");F.textContent="";
+[[1,"بدون"],[2,"×2"],[3,"×3"]].forEach(([k,t])=>{const b=el("button",k===fg?"on":"",t);b.onclick=()=>{fg=k;sels();render();fgn()};F.appendChild(b)})}
+$("#q").addEventListener("input",render);
+initSp();sels();upd();
+</script>
+</body>
+</html>
