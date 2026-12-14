@@ -62,6 +62,8 @@ footer{font-size:12px;color:var(--mu);margin:18px 0 8px}
 <div class="note">اختر مواصفاتك والدقة والجودة. الأرقام الأساسية مقاسة تقريبا على RX 580 8GB وتتعدل حسب كرتك ومعالجك ورامك، فهي تقدير مو قياس فعلي. تفعيل FSR في الألعاب اللي تدعمه يرفع الفريمات 20 إلى 40%.</div>
 <div class="lb">الدقة</div><div class="sel" id="selr"></div>
 <div class="lb">الجودة (الإعدادات)</div><div class="sel" id="selq"></div>
+<div class="lb">توليد الفريمات (Frame Generation)</div><div class="sel" id="selfg"></div>
+<div class="nt" id="fgi" style="margin:0 2px 10px"></div>
 <input id="q" type="search" placeholder="ابحث عن لعبة… (مثال: سونس اوف ذا فورست، Elden Ring)" autocomplete="off">
 <div class="legend">
 <span><i class="dot" style="background:var(--g)"></i>سلس 60+</span>
@@ -103,9 +105,8 @@ const G=[
 ["Marvel Rivals","مارفل ريفالز","تنافسية",65,52,40,"خفف التأثيرات وفعّل FSR."],
 ["EA FC 25","فيفا اي ايه اف سي fifa","رياضة",100,85,70,"سلسة."]
 ];
-const HAS=!!(window.claude&&window.claude.use);
 const $=s=>document.querySelector(s);
-let res="1080p",qual=2;const RF={"720p":1.4,"1080p":1,"1440p":.65,"4K":.35};
+let res="1080p",qual=2,fg=1;const FGE={1:1,2:1.7,3:2.4};const RF={"720p":1.4,"1080p":1,"1440p":.65,"4K":.35};
 const GPU=[["Intel UHD / Vega 8 (مدمج)",.2],["GTX 1050 Ti",.55],["GTX 1650",.7],["RX 570",.88],["GTX 1060 6GB",.95],["RX 580 4GB",.93],["RX 580 8GB",1],["RTX 3050",1.35],["GTX 1660 Super",1.5],["RX 5600 XT",1.55],["RTX 2060",1.65],["RX 6600",1.9],["RTX 3060",1.9],["RTX 4060",2.2],["RX 7600",2.2],["RX 6600 XT",2.2],["RTX 3060 Ti",2.5],["RTX 5060",2.8],["RX 6700 XT",2.9],["RTX 3070",3],["RTX 4070",3.4],["RTX 4070 Super",4],["RTX 5070",4.2],["RX 7800 XT",4.2],["RTX 4080",6],["RTX 4090",9]];
 const CPU=[["Core i5-7400",.6],["Ryzen 5 1600",.65],["Core i3-9100F",.7],["Core i5-8400",.75],["Ryzen 5 2600",.75],["Core i3-10100",.8],["Core i5-9400F",.85],["Core i7-8700K",.85],["Core i5-10400F",.9],["Ryzen 5 3600",.95],["Core i7-9700K",.95],["Core i7-10700",1],["Core i5-11400F",1],["Core i3-12100F",1],["Ryzen 5 5500",1],["Ryzen 5 5600",1.1],["Core i5-12400F",1.15],["Ryzen 5 5600X",1.15],["Ryzen 7 5700X",1.2],["Core i5-12600K",1.3],["Core i5-13400F",1.3],["Core i5-14400F",1.35],["Core i7-12700",1.4],["Ryzen 5 7600",1.5],["Core i5-13600K",1.55],["Ryzen 7 5800X3D",1.6],["Core i5-14600K",1.6],["Core Ultra 5 245K",1.6],["Core i9-12900K",1.65],["Core i7-13700K",1.7],["Core i7-14700K",1.8],["Core Ultra 7 265K",1.8],["Core i9-13900K",1.9],["Ryzen 7 7800X3D",2],["Core i9-14900K",2],["Ryzen 7 9800X3D",2.2]];
 let sp={g:"RX 580 8GB",c:"Ryzen 5 5500",r:16,cg:0,cgn:"",cc:0,ccn:""};
@@ -126,8 +127,10 @@ if(ai)n.appendChild(el("span","tag","تقدير Claude"));
 t.append(n,el("div","gn",genre||""));d.appendChild(t);
 const r=el("div","row");
 const rf=RF[res]*scale();
-[["منخفض",l],["متوسط",m],["عالي",h],["ألترا",h*.8]].forEach(([k,v],i)=>{v=Math.max(1,Math.round(v*rf));const c=el("div","c "+cls(v)+(i===qual?" on":""));c.append(el("b",null,String(v)),el("span",null,k));r.appendChild(c)});
+let q=0;
+[["منخفض",l],["متوسط",m],["عالي",h],["ألترا",h*.8]].forEach(([k,v],i)=>{v=Math.max(1,Math.round(v*rf));const s=fg>1?Math.round(v*FGE[fg]):v;const c=el("div","c "+cls(s)+(i===qual?" on":""));c.append(el("b",null,String(s)),el("span",null,fg>1?k+" · حقيقي "+v:k));r.appendChild(c);if(i===qual)q=v});
 d.appendChild(r);
+if(fg>1&&q<40)d.appendChild(el("div","nt","⚠️ الفريمات الحقيقية "+q+" فقط. توليد الفريمات يكبّر الرقم لكنه ما يقلل التأخير، فالتحكم بيحس ثقيل. الأفضل تكون الفريمات الحقيقية فوق 40 إلى 60."));
 if(note)d.appendChild(el("div","nt",note));
 return d}
 function render(){
@@ -136,10 +139,10 @@ const list=G.filter(g=>!v||norm(g[0]+g[1]).includes(v));
 list.forEach(g=>o.appendChild(card(g[0],g[2],g[3],g[4],g[5],g[6],g[7])));
 if(v&&!list.length){
 const e=el("div","card empty");
-e.appendChild(el("p",null,HAS?"اللعبة مو بالقائمة. تبي Claude يقدّر لك فريماتها على جهازك؟":"اللعبة مو بالقائمة."));
+e.appendChild(el("p",null,"اللعبة مو بالقائمة. تبي Claude يقدّر لك فريماتها على جهازك؟"));
 const b=el("button",null,"ابحث عن «"+$("#q").value.trim()+"»");
 b.onclick=()=>ask(b,$("#q").value.trim());
-if(HAS)e.appendChild(b);o.appendChild(e)}}
+e.appendChild(b);o.appendChild(e)}}
 async function ask(btn,game){
 btn.disabled=true;btn.textContent="جاري البحث…";
 try{
@@ -158,7 +161,7 @@ const g=gf(),c=cf();
 let t="كرتك ≈ "+g.toFixed(2)+"× من RX 580، ومعالجك ≈ "+c.toFixed(2)+"× من Ryzen 5 5500.";
 if(g>c*2.4)t+=" المعالج يحد الكرت في بعض الألعاب.";else if(c>=1.3&&g<1.2)t+=" الكرت هو الحد، والمعالج قوي عليه.";
 if(sp.r<=8)t+=" الرام قليلة وتأثر في الألعاب الثقيلة.";
-$("#diag").textContent=t;render()}
+$("#diag").textContent=t;fgn();render()}
 async function est(kind,btn){
 const name=$(kind==="g"?"#cgi":"#cci").value.trim();if(!name)return;
 const old=btn.textContent;btn.disabled=true;btn.textContent="جاري التقدير…";
@@ -173,8 +176,8 @@ const s=$(id);s.textContent="";
 list.forEach(v=>{const o=el("option",null,v[1]);o.value=v[0];s.appendChild(o)});
 s.value=cur}
 function initSp(){
-fill("#sg",GPU.map(a=>[a[0],a[0]]).concat(HAS?[["__c","غير ذلك (اكتب اسمه)"]]:[]),sp.g);
-fill("#sc",CPU.map(a=>[a[0],a[0]]).concat(HAS?[["__c","غير ذلك (اكتب اسمه)"]]:[]),sp.c);
+fill("#sg",GPU.map(a=>[a[0],a[0]]).concat([["__c","غير ذلك (اكتب اسمه)"]]),sp.g);
+fill("#sc",CPU.map(a=>[a[0],a[0]]).concat([["__c","غير ذلك (اكتب اسمه)"]]),sp.c);
 fill("#sr",[4,8,16,32,64].map(n=>[String(n),n+" GB"]),String(sp.r));
 const show=()=>{$("#cgw").hidden=sp.g!=="__c";$("#ccw").hidden=sp.c!=="__c"};
 if(sp.cgn)$("#cgi").value=sp.cgn;if(sp.ccn)$("#cci").value=sp.ccn;
@@ -183,10 +186,19 @@ $("#sc").onchange=e=>{sp.c=e.target.value;save();show();upd()};
 $("#sr").onchange=e=>{sp.r=+e.target.value;save();upd()};
 $("#cgb").onclick=e=>est("g",e.target);$("#ccb").onclick=e=>est("c",e.target);
 show()}
+function fgInfo(){const g=sp.g;
+if(/^RTX (40|50)/.test(g))return "كرتك تدعم DLSS Frame Generation الرسمي، وFSR 3 كمان في الألعاب المدعومة.";
+if(/^RTX (20|30)/.test(g))return "كرتك ما تدعم DLSS FG، لكن FSR 3 يشتغل في الألعاب المدعومة، وLossless Scaling يشتغل على أي لعبة.";
+if(/^RX [567]\d/.test(g)&&!/^RX 5[78]0/.test(g))return "كرتك تدعم FSR 3 وAFMF 2 من درايفر AMD (يشتغل على أغلب الألعاب).";
+if(g==="__c")return "تأكد إن كرتك تدعم FSR 3 أو AFMF 2 أو DLSS FG. وLossless Scaling يشتغل على أي كرت.";
+return "كرتك قديمة: FSR 3 غير رسمي وقد ما يشتغل في كل الألعاب. الحل الأضمن Lossless Scaling (برنامج مدفوع بسيط على Steam) ويشتغل على أي لعبة."}
+function fgn(){$("#fgi").textContent=(fg>1?"تقدير ×"+fg+": حوالي "+FGE[fg]+" ضعف الفريمات الحقيقية. ":"")+fgInfo()}
 function sels(){
 const R=$("#selr"),Q=$("#selq");R.textContent="";Q.textContent="";
 Object.keys(RF).forEach(k=>{const b=el("button",k===res?"on":"",k==="1080p"?"1080p Full HD":k);b.onclick=()=>{res=k;sels();render()};R.appendChild(b)});
-["منخفض","متوسط","عالي","ألترا"].forEach((k,i)=>{const b=el("button",i===qual?"on":"",k);b.onclick=()=>{qual=i;sels();render()};Q.appendChild(b)})}
+["منخفض","متوسط","عالي","ألترا"].forEach((k,i)=>{const b=el("button",i===qual?"on":"",k);b.onclick=()=>{qual=i;sels();render()};Q.appendChild(b)});
+const F=$("#selfg");F.textContent="";
+[[1,"بدون"],[2,"×2"],[3,"×3"]].forEach(([k,t])=>{const b=el("button",k===fg?"on":"",t);b.onclick=()=>{fg=k;sels();render();fgn()};F.appendChild(b)})}
 $("#q").addEventListener("input",render);
 initSp();sels();upd();
 </script>
