@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>فريمات جهازك على الألعاب</title>
-<meta name="claude:search" content="أداة عربية تعرض الفريمات المتوقعة لأشهر الألعاب على جهاز RX 580 مع Ryzen 5 5500 و16 قيقا رام بدقة 1080p. فيها بحث، ولو اللعبة مو موجودة يسأل Claude ويعطيك تقدير. مثل FPS calculator أو Can I run it.">
+<meta name="claude:search" content="أداة عربية فيها تجميعات بيسي مستعملة بين 1000 و2000 ريال سعودي، وتجميعات جديدة من أمازون حسب الميزانية (1000 إلى 5000) مع بناء تجميعة مخصصة وروابط القطع وفحص التوافق، وتعرض الفريمات المتوقعة لأشهر الألعاب على جهاز RX 580 مع Ryzen 5 5500 و16 قيقا رام بدقة 1080p. فيها بحث، ولو اللعبة مو موجودة يسأل Claude ويعطيك تقدير. مثل FPS calculator أو Can I run it.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f6f3;--card:#fff;--tx:#1b1b1a;--mu:#6b6b66;--bd:#e3e3dd;--ac:#d9480f;--g:#2b8a3e;--y:#b7791f;--r:#c92a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -43,12 +43,33 @@ button{font-family:inherit;font-size:15px;padding:11px 16px;border-radius:12px;b
 button:disabled{opacity:.6}
 .empty{text-align:center;padding:14px 4px}
 .tag{font-size:11px;background:var(--ac);color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+h2{font-size:18px;margin:16px 0 6px}
+.bd .pt{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px dashed var(--bd)}
+.bd .pt span:nth-child(2){flex:1}.bd .pt a{flex:1;color:var(--ac);text-decoration:none;direction:ltr;text-align:left}
+.bd .pt span:first-child{color:var(--mu);white-space:nowrap}
+.bd .tot{font-weight:700;font-size:18px;color:var(--ac)}
+.bd .fp{display:flex;gap:6px;margin:8px 0}.bd .fp .c{flex:1}
+.bd button{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{width:auto;margin:0;padding:6px 14px}.chips button.on{outline:2px solid var(--ac)}#cb label{display:block;font-size:13px;margin:8px 0 2px}#cb select,#cur{width:100%}
 footer{font-size:12px;color:var(--mu);margin:18px 0 8px}
 </style>
 </head>
 <body>
 <main>
 <h1>🎮 فريمات جهازك على الألعاب</h1>
+<h2>🛒 تجميعات مستعملة (1000 إلى 2000 ريال)</h2>
+<div class="note">أسعار بالريال السعودي من إعلانات السوق المفتوح (OpenSooq) في 2026، وتتغير. القطع بدون ≈ سعرها من إعلانات فعلية، والباقي تقدير لأني ما لقيت سعره. التجميعات الجديدة على أمازون ما تدخل هالميزانية. كلها منصة AM4 + DDR4 فالتوافق مضمون، وجرّب كل قطعة قبل الدفع.</div>
+<div id="bld"></div>
+<h2>🛒 تجميعة حسب ميزانيتك (أمازون)</h2>
+<div class="note">اختر ميزانيتك بالريال وتطلع لك أفضل تجميعة. من 4500 ريال تطلع جديدة من أمازون بروابط القطع (أسعار أمازون US في 13 ديسمبر 2026 بتحويل 3.75، بدون شحن وجمارك). أقل من كذا تطلع مستعملة من السوق المفتوح بأسعار تقريبية. أقوى كرت عندي له بيانات هو RX 9070 XT.</div>
+<select id="cur" hidden><option value="SAR">ريال</option></select>
+<div id="chips" class="chips"></div>
+<div id="bld2"></div>
+<h2>✏️ ركّب تجميعتك بنفسك</h2>
+<div class="note">اختر القطع وتطلع الروابط والمجموع وفحص التوافق والفريمات.</div>
+<div id="cb"></div>
+<div id="bld3"></div>
+<h2>📊 قياس الفريمات</h2>
 <div class="specs">
 <div class="card" id="sp" style="width:100%;margin:0">
 <div class="lb">كرت الشاشة</div><select id="sg"></select>
@@ -71,7 +92,7 @@ footer{font-size:12px;color:var(--mu);margin:18px 0 8px}
 <span><i class="dot" style="background:var(--r)"></i>ثقيل تحت 40</span>
 </div>
 <div id="out"></div>
-<footer>الأرقام متوسط تقريبي من تجارب وقياسات عامة، وتختلف حسب نسخة اللعبة والدرايفر والمشهد.</footer>
+<footer>أسعار القطع المستعملة تقريبية من OpenSooq. الأرقام متوسط تقريبي من تجارب وقياسات عامة، وتختلف حسب نسخة اللعبة والدرايفر والمشهد.</footer>
 </main>
 <script>
 const G=[
@@ -106,15 +127,15 @@ const G=[
 ["EA FC 25","فيفا اي ايه اف سي fifa","رياضة",100,85,70,"سلسة."]
 ];
 const $=s=>document.querySelector(s);
-let res="1080p",qual=2,fg=1;const FGE={1:1,2:1.7,3:2.4};const RF={"720p":1.4,"1080p":1,"1440p":.65,"4K":.35};
-const GPU=[["Intel UHD / Vega 8 (مدمج)",.2],["GTX 1050 Ti",.55],["GTX 1650",.7],["RX 570",.88],["GTX 1060 6GB",.95],["RX 580 4GB",.93],["RX 580 8GB",1],["RTX 3050",1.35],["GTX 1660 Super",1.5],["RX 5600 XT",1.55],["RTX 2060",1.65],["RX 6600",1.9],["RTX 3060",1.9],["RTX 4060",2.2],["RX 7600",2.2],["RX 6600 XT",2.2],["RTX 3060 Ti",2.5],["RTX 5060",2.8],["RX 6700 XT",2.9],["RTX 3070",3],["RTX 4070",3.4],["RTX 4070 Super",4],["RTX 5070",4.2],["RX 7800 XT",4.2],["RTX 4080",6],["RTX 4090",9]];
-const CPU=[["Core i5-7400",.6],["Ryzen 5 1600",.65],["Core i3-9100F",.7],["Core i5-8400",.75],["Ryzen 5 2600",.75],["Core i3-10100",.8],["Core i5-9400F",.85],["Core i7-8700K",.85],["Core i5-10400F",.9],["Ryzen 5 3600",.95],["Core i7-9700K",.95],["Core i7-10700",1],["Core i5-11400F",1],["Core i3-12100F",1],["Ryzen 5 5500",1],["Ryzen 5 5600",1.1],["Core i5-12400F",1.15],["Ryzen 5 5600X",1.15],["Ryzen 7 5700X",1.2],["Core i5-12600K",1.3],["Core i5-13400F",1.3],["Core i5-14400F",1.35],["Core i7-12700",1.4],["Ryzen 5 7600",1.5],["Core i5-13600K",1.55],["Ryzen 7 5800X3D",1.6],["Core i5-14600K",1.6],["Core Ultra 5 245K",1.6],["Core i9-12900K",1.65],["Core i7-13700K",1.7],["Core i7-14700K",1.8],["Core Ultra 7 265K",1.8],["Core i9-13900K",1.9],["Ryzen 7 7800X3D",2],["Core i9-14900K",2],["Ryzen 7 9800X3D",2.2]];
+let res="1080p",qual=2,fg=1;const FGE={1:1,2:1.7,3:2.4};const CAPM={"720p":.8,"1080p":1,"1440p":1.5,"4K":2.2};const RF={"720p":1.4,"1080p":1,"1440p":.65,"4K":.35};
+const GPU=[["Intel UHD / Vega 8 (مدمج)",.2],["GTX 1050 Ti",.55],["GTX 1650",.7],["RX 570",.88],["GTX 1060 6GB",.95],["RX 580 4GB",.93],["RX 580 8GB",1],["RTX 3050",1.35],["GTX 1660 Super",1.5],["RX 5600 XT",1.55],["RTX 2060",1.65],["RX 6600",1.9],["RTX 3060",1.9],["RTX 4060",2.2],["RX 7600",2.2],["RX 6600 XT",2.2],["RTX 3060 Ti",2.5],["RTX 5060",2.8],["RTX 5060 Ti 16GB",3.1],["RX 9060 XT 16GB",3.0],["RX 9070 XT",5.2],["RX 6700 XT",2.9],["RTX 3070",3],["RTX 4070",3.4],["RTX 4070 Super",4],["RTX 5070",4.2],["RX 7800 XT",4.2],["RTX 4080",6],["RTX 4090",9]];
+const CPU=[["Core i5-7400",.6],["Ryzen 5 1600",.65],["Core i3-9100F",.7],["Core i5-8400",.75],["Ryzen 5 2600",.75],["Core i3-10100",.8],["Core i5-9400F",.85],["Core i7-8700K",.85],["Core i5-10400F",.9],["Ryzen 5 3600",.95],["Core i7-9700K",.95],["Core i7-10700",1],["Core i5-11400F",1],["Core i3-12100F",1],["Ryzen 5 5500",1],["Ryzen 5 5600",1.1],["Core i5-12400F",1.15],["Ryzen 5 5600X",1.15],["Ryzen 7 5700X",1.2],["Core i5-12600K",1.3],["Core i5-13400F",1.3],["Core i5-14400F",1.35],["Core i7-12700",1.4],["Ryzen 5 7600",1.5],["Core i5-13600K",1.55],["Ryzen 7 5800X3D",1.6],["Core i5-14600K",1.6],["Core Ultra 5 245K",1.6],["Core i9-12900K",1.65],["Core i7-13700K",1.7],["Core i7-14700K",1.8],["Core Ultra 7 265K",1.8],["Core i9-13900K",1.9],["Ryzen 7 7800X3D",2],["Core i9-14900K",2],["Ryzen 7 9800X3D",2.2],["Ryzen 9 9950X3D",2.3]];
 let sp={g:"RX 580 8GB",c:"Ryzen 5 5500",r:16,cg:0,cgn:"",cc:0,ccn:""};
 try{const s=JSON.parse(localStorage.getItem("sp")||"null");if(s&&s.g&&s.c&&s.r)sp=s}catch(e){}
 function save(){try{localStorage.setItem("sp",JSON.stringify(sp))}catch(e){}}
 function gf(){if(sp.g==="__c")return sp.cg||1;const x=GPU.find(a=>a[0]===sp.g);return x?x[1]:1}
 function cf(){if(sp.c==="__c")return sp.cc||1;const x=CPU.find(a=>a[0]===sp.c);return x?x[1]:1}
-function scale(){const e=Math.min(gf(),cf()*2.4);const rm=sp.r<=4?.6:sp.r<=8?.85:1;return e*rm}
+function scale(){const e=Math.min(gf(),cf()*2.4*CAPM[res]);const rm=sp.r<=4?.6:sp.r<=8?.85:1;return e*rm}
 const norm=s=>s.toLowerCase().replace(/[\s'’\-:]/g,"").replace(/[ًٌٍَُِّْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 const cls=n=>n>=60?"g":n>=40?"y":"r";
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -171,6 +192,58 @@ const r=await sm.json(p);const f=+r.factor;if(!(f>0.05&&f<20))throw 0;
 if(kind==="g"){sp.cg=f;sp.cgn=name}else{sp.cc=f;sp.ccn=name}
 save();btn.disabled=false;btn.textContent=old;upd()
 }catch(e){btn.disabled=false;btn.textContent="ما قدرت، جرّب مرة ثانية"}}
+
+const BL=[
+{n:"بداية اقتصادية",g:"RX 580 8GB",c:"Ryzen 5 2600",res:"1080p",p:[["الكرت","RX 580 8GB مستعمل",190,0],["المعالج","Ryzen 5 2600 مستعمل",150,0],["اللوحة","B450 مستعملة (AM4)",200,1],["الرام","16GB DDR4-3200 مستعمل",250,0],["التخزين","SSD 256GB",80,1],["الباور","550W",150,1],["الكيس","كيس مستعمل",100,1]],note:"أرخص بداية كاملة، لكن أداؤها قريب من RX 580 يعني مثل جهازك الحالي تقريبا."},
+{n:"أفضل قيمة 1080p",g:"RTX 3050",c:"Ryzen 5 3600",res:"1080p",p:[["الكرت","RTX 3050 8GB مستعمل",750,0],["المعالج","Ryzen 5 3600 مستعمل",180,0],["اللوحة","B450 أو B550 مستعملة",220,1],["الرام","16GB DDR4-3200 مستعمل",250,0],["التخزين","SSD 500GB",100,1],["الباور","600W",170,1],["الكيس","كيس مستعمل",100,1]],note:"أقوى من RX 580 بحوالي 35% ويدعم DLSS."},
+{n:"جهاز جاهز بأفضل أداء",g:"RTX 3060",c:"Ryzen 5 5600",res:"1080p",p:[["جهاز كامل","Ryzen 5 5600 + RTX 3060 12GB + B550 + 16GB + باور 650W (إعلان OpenSooq)",2300,0]],note:"فوق ميزانيتك بـ300 ريال لكنه أفضل قيمة. تأكد إن الكيس والـSSD مشمولين."}];
+const K={g:[["ASRock RX 7600 Challenger 8GB","RX 7600",399.99,"B0G6FCDZMK",165,"1080p"],["ASUS Dual RTX 5060 8GB OC","RTX 5060",519.99,"B0F8PR9L3X",145,"1080p"],["ASUS Dual RX 9060 XT 16GB","RX 9060 XT 16GB",789.99,"B0FLHBFFX4",182,"1440p"],["ASUS Dual RTX 5060 Ti 16GB","RTX 5060 Ti 16GB",839.99,"B0F7WB6LSH",180,"1440p"],["ASUS Prime RX 9070 XT","RX 9070 XT",1049,"B0DRRMZDH6",304,"1440p"]],
+c:[["Core i5-14400F","Core i5-14400F",149.98,"B0CQ1Y7KHV","1700",1],["Core Ultra 5 245KF","Core Ultra 5 245K",179,"B0DFK8HHK4","1851",0],["Ryzen 7 9800X3D","Ryzen 7 9800X3D",410,"B0DKFMSMYK","AM5",0],["Ryzen 9 9950X3D","Ryzen 9 9950X3D",583.55,"B0DVZSG8D5","AM5",0]],
+m:[["MSI PRO B760M-P DDR4",109.99,"B0BZ9T4KF6","1700","D4"],["ASUS TUF Z890-PLUS WiFi",277.99,"B0DGWNVCHL","1851","D5"],["ASRock B650M-HDV/M.2",99.99,"B0FK78ZZ6S","AM5","D5"],["ASUS ROG X870E Hero",489.9,"B0DDZSP2BG","AM5","D5"]],
+r:[["TEAMGROUP 16GB DDR4-3200",129.99,"B07T637L7T","D4",16],["Corsair 32GB DDR5-6000",484.99,"B0HC887B5X","D5",32],["G.Skill 64GB DDR5-6000",1249.99,"B0BJP3MRW1","D5",64]],
+s:[["Kingston NV3 1TB",159.77,"B0HKW9QJ5P"],["WD Black SN7100 1TB",192.95,"B0DN7CYYSD"],["Samsung 990 Pro 2TB",379.74,"B0BHJJ9Y77"]],
+cl:[["مبرّد المعالج المرفق",0,""],["Thermalright PA120 SE",34.9,"B09LGY38L4"],["ARCTIC Liquid Freezer III 360",76.99,"B0DLWFCVSD"],["NZXT Kraken Plus 360",149.99,"B0HMQG84LV"]],
+p:[["Corsair RM750e 750W",89.99,"B0DPR6X7JX",750],["Corsair RM850e 850W",109.99,"B0DPR86ZC8",850],["Corsair RM1000e 1000W",139.99,"B0DPR5RZ1T",1000],["Corsair HX1500i 1500W",299,"B0F1NGKBK3",1500]],
+cs:[["Corsair FRAME 4000D RS ARGB",89.99,"B0DFHNV7TK"],["NZXT H9 Flow",168.99,"B0DQPPKNSS"]]};
+const KL=[["g","الكرت"],["c","المعالج"],["m","اللوحة"],["r","الرام"],["s","التخزين"],["cl","التبريد"],["p","الباور"],["cs","الكيس"]];
+const pr=(k,i)=>K[k][i][k==="g"||k==="c"?2:1];
+const tot=ix=>KL.reduce((s,[k],j)=>s+pr(k,ix[j]),0);
+function mkB(ix,n){const[g,c,mb,r,s,cl,p,cs]=KL.map(([k],j)=>K[k][ix[j]]);const w=[];
+if(mb[3]!==c[4])w.push("❌ اللوحة ("+mb[3]+") ما تناسب المعالج ("+c[4]+").");
+if(mb[4]!==r[3])w.push("❌ نوع الرام ما يناسب اللوحة.");
+if(!c[5]&&!cl[1])w.push("❌ هذا المعالج يحتاج مبرّد.");
+if(p[3]<g[4]+300)w.push("⚠️ الباور ضعيف للكرت، الأفضل "+(g[4]+300)+"W أو أكثر.");
+return{n,g:g[1],c:c[1],r:r[4],res:g[5],note:w.length?w.join(" "):"القطع متوافقة.",p:[["الكرت",g[0],g[2],0,g[3]],["المعالج",c[0],c[2],0,c[3]],["اللوحة",mb[0],mb[1],0,mb[2]],["الرام",r[0],r[1],0,r[2]],["التخزين",s[0],s[1],0,s[2]],["التبريد",cl[0],cl[1],0,cl[2]],["الباور",p[0],p[1],0,p[2]],["الكيس",cs[0],cs[1],0,cs[2]]]}}
+const TP=[[0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0],[2,0,0,0,0,0,0,0],[3,0,0,0,1,0,0,0],[4,0,0,0,0,0,1,0],[4,2,2,1,2,2,1,0],[4,2,2,1,2,3,2,1],[4,3,3,2,2,3,3,1]].sort((a,b)=>tot(a)-tot(b));
+let bud=2000,cu="SAR";
+function tier(){const k=cu==="SAR"?3.75:1,u=cu==="SAR"?"ريال":"$",o=$("#bld2");
+document.querySelectorAll("#chips button").forEach(b=>b.classList.toggle("on",+b.textContent===bud));
+const ok=TP.filter(x=>tot(x)*k<=bud);
+if(!ok.length){const U=BL.filter(b=>b.p.reduce((s,x)=>s+x[2],0)<=bud),pk=U.length?U[U.length-1]:BL[0];builds("bld2",[{...pk,n:"مستعملة لميزانية "+bud.toLocaleString("en")+" ريال",note:pk.note+(U.length?"":" أعلى من ميزانيتك شوي.")+" الجديدة من أمازون تبدأ من ≈"+Math.round(tot(TP[0])*3.75).toLocaleString("en")+" ريال."}],1,"ريال");return}
+builds("bld2",[mkB(ok[ok.length-1],"أفضل تجميعة لميزانية "+bud.toLocaleString("en")+" "+u)],k,u)}
+function custom(){const ix=[...document.querySelectorAll("#cb select")].map(s=>+s.value);const k=cu==="SAR"?3.75:1;builds("bld3",[mkB(ix,"تجميعتك")],k,cu==="SAR"?"ريال":"$")}
+function initTier(){const ch=$("#chips");[1000,1500,2000,2500,3000,3500,4000,4500,5000].forEach(v=>{const b=el("button",null,String(v));b.onclick=()=>{bud=v;tier()};ch.appendChild(b)});
+$("#cur").onchange=e=>{cu=e.target.value;tier();custom()};
+const cb=$("#cb");KL.forEach(([k,l])=>{cb.appendChild(el("label",null,l));const s=el("select");K[k].forEach((x,i)=>{const o=el("option",null,x[0]+" — "+Math.round(pr(k,i)*3.75)+" ريال");o.value=i;s.appendChild(o)});s.onchange=custom;cb.appendChild(s)});
+$("#cb select").value=1;tier();custom()}
+function builds(id,L,k,u){
+const o=$("#"+id);o.textContent="";
+const demo=["Cyberpunk 2077","Fortnite","Warzone"].map(n=>G.find(g=>g[0]===n));
+L.forEach(b=>{
+const tot=b.p.reduce((s,x)=>s+x[2],0);
+const gv=GPU.find(a=>a[0]===b.g)[1],cv=CPU.find(a=>a[0]===b.c)[1];
+const cap=cv*2.4*CAPM[b.res],ratio=gv/cap,e=Math.min(gv,cap);
+const d=el("div","card bd");
+const t=el("div","top");t.append(el("div","nm",b.n),el("div","tot","≈ "+Math.round(tot*k).toLocaleString("en")+" "+u));d.appendChild(t);
+b.p.forEach(x=>{const r=el("div","pt");let n=el("span",null,x[1]);if(x[4]){n=el("a",null,x[1]);n.href="https://www.amazon.com/dp/"+x[4];n.target="_blank";n.rel="noopener"}
+r.append(el("span",null,x[0]),n,el("span",null,x[2]===0?"مرفق":x[4]?Math.round(x[2]*k):(x[3]?"≈":"")+x[2]));d.appendChild(r)});
+const fp=el("div","fp");
+demo.forEach(g=>{const v=Math.max(1,Math.round(g[5]*RF[b.res]*e));const c=el("div","c "+cls(v));c.append(el("b",null,String(v)),el("span",null,g[0]));fp.appendChild(c)});
+d.appendChild(fp);
+d.appendChild(el("div","nt",(ratio>1.1?"⚠️ المعالج يحد الكرت "+Math.round((1-1/ratio)*100)+"%. ":"✅ متوازن بدون عنق زجاجة عند "+b.res+". ")+b.note));
+const bt=el("button",null,"قيس فريماتها على كل الألعاب");
+bt.onclick=()=>{sp.g=b.g;sp.c=b.c;sp.r=b.r||16;res=b.res;qual=2;save();initSp();sels();upd();$("#sp").scrollIntoView({behavior:"smooth"})};
+d.appendChild(bt);o.appendChild(d)})}
 function fill(id,list,cur,extra){
 const s=$(id);s.textContent="";
 list.forEach(v=>{const o=el("option",null,v[1]);o.value=v[0];s.appendChild(o)});
@@ -200,7 +273,7 @@ Object.keys(RF).forEach(k=>{const b=el("button",k===res?"on":"",k==="1080p"?"108
 const F=$("#selfg");F.textContent="";
 [[1,"بدون"],[2,"×2"],[3,"×3"]].forEach(([k,t])=>{const b=el("button",k===fg?"on":"",t);b.onclick=()=>{fg=k;sels();render();fgn()};F.appendChild(b)})}
 $("#q").addEventListener("input",render);
-initSp();sels();upd();
+initSp();sels();builds('bld',BL,1,'ريال');initTier();upd();
 </script>
 </body>
 </html>
